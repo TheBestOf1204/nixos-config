@@ -317,8 +317,7 @@
     chromium
     chromium-bsu
     qbittorrent
-    # Temporare disable because build failure
-    #vopono
+    vopono
     spotify
     # librespot
     # ncspot
