@@ -19,13 +19,24 @@ let
     prettierd csharpier
     markdownlint-cli2 markdown-toc
     sqlfluff
+
+    python3Packages.jupytext # needed by jupytext.nvim
   ];
+
+  nvimWithPython = pkgs.wrapNeovim pkgs.neovim-unwrapped {
+      withPython3 = true;
+      extraPython3Packages = ps: with ps; [
+        pynvim jupyter-client # molten, required
+        nbformat              # import/export outputs to .ipynb
+        pillow                # :MoltenImagePopup (plots)
+      ];
+    };
 in
 {
   environment.systemPackages = [
     (pkgs.symlinkJoin {
       name = "nvim";
-      paths = [ pkgs.neovim ];
+      paths = [ nvimWithPython ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/nvim --suffix PATH : ${pkgs.lib.makeBinPath nvimTools}
