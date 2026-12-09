@@ -8,7 +8,7 @@ let
     pyright ruff                      # lang.python
     vtsls                             # lang.typescript
     vscode-langservers-extracted      # jsonls, html, cssls
-    roslyn-ls                  # lang.dotnet (-> roslyn-ls in the Unity step)
+    roslyn-ls                         # roslyn-ls for dotnet and unity specifc
     jdt-language-server               # lang.java
     sqls                              # lsp.lua
     marksman                          # lang.markdown
