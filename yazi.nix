@@ -44,6 +44,43 @@
         ];
       };
 
+      opener.video = [
+        {
+          run = "vlc %s";
+          orphan = true;
+          desc = "VLC";
+        }
+        {
+          run = "mediainfo %s1; echo 'Press enter to exit'; read _";
+          block = true;
+          desc = "Show media info";
+          for = "unix";
+        }
+      ];
+      opener.office = [
+        {
+          run = "onlyoffice-desktopeditors %s";
+          orphan = true;
+          desc = "onlyoffice";
+        }
+      ];
+      open.prepend_rules = [
+        {
+          url = "*.{mkv,mp4,webm,avi,mov,m4v}";
+          use = [
+            "video"
+            "reveal"
+          ];
+        }
+        {
+          url = "*.{docx,doc,odt,xlsx,xls,ods,pptx,odp}";
+          use = [
+            "office"
+            "extract"
+          ];
+        }
+      ];
+
     };
 
     keymap.mgr.prepend_keymap = [
