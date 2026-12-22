@@ -66,7 +66,7 @@
   services.xserver.xkb = {
     layout = "us,at";
     variant = "altgr-intl,nodeadkeys";
-    options = "grp:alt_rshift_toggle,compose:rctrl"; # leftAlt+leftShift switches layouts
+    options = "grp:shifts_toggle,compose:rctrl"; # leftAlt+leftShift switches layouts
   };
 
   # Enable CUPS to print documents.
