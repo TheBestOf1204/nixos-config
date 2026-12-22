@@ -257,8 +257,7 @@
     xdotool
     tldr
     activate-linux
-    # temporare disable because build failure
-    #mycli # Rich command-line interface for MySQL with auto-completion and syntax highlighting
+    mycli # Rich command-line interface for MySQL with auto-completion and syntax highlighting
     sqlcl
     dotnetCorePackages.sdk_10_0-bin
     plantuml
