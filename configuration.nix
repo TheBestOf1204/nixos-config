@@ -145,6 +145,10 @@
   };
 
   programs.gpu-screen-recorder.enable = true;
+  hardware.graphics = {
+    enable = true;
+    extraPackages = [ pkgs.intel-media-driver ];
+  };
 
   # Unused becasuse declared in home-manager
   #programs.starship.enable = true;
