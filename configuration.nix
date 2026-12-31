@@ -303,6 +303,9 @@
     element-desktop
     signal-desktop
     easyeffects
+    reaper
+    vital
+    surge-xt
     qpwgraph
     rnnoise
     pulseaudio
