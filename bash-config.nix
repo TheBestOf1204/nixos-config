@@ -16,6 +16,7 @@
       sf = "superfile";
       "l1" = "ls -a1F";
       pp = "ping 1.1.1.1";
+      peetest = "speedtest";
 
       # git shorts
       gst = "git status";
