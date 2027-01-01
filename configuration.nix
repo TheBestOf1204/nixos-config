@@ -147,7 +147,10 @@
   programs.gpu-screen-recorder.enable = true;
   hardware.graphics = {
     enable = true;
-    extraPackages = [ pkgs.intel-media-driver ];
+    extraPackages = [
+      pkgs.intel-media-driver
+      pkgs.intel-compute-runtime
+    ];
   };
 
   # Unused becasuse declared in home-manager
@@ -302,6 +305,8 @@
     stoat-desktop
     element-desktop
     signal-desktop
+
+    # audio stuff
     easyeffects
     reaper
     vital
@@ -309,6 +314,10 @@
     qpwgraph
     rnnoise
     pulseaudio
+
+    # video stuff
+    davinci-resolve
+
     # nheko has problems with old encrption libraries
     fluffychat
     fortune
