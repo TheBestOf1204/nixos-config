@@ -26,19 +26,21 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "swiftify";
-  version = "0.25.1-unstable-2026-11-15";
+  version = "0.27.0";
 
   src = fetchFromGitHub {
     owner = "swiftify-org";
     repo = "swiftify";
-    rev = "21e6d0e2fd08c59a87bc389c1c8421b27c2b5c98";
-    hash = "sha256-a4tGaEXlppaOo2R24WNd/5tU7wOjB8Wcp9J8W1QD7KE=";
+    tag = "v${finalAttrs.version}";
+    # hash = lib.fakeHash;
+    hash = "sha256-Pm/oASJM0uWpEXxHDX/dIcLzu7U1mVRUKcTWv2EDois=";
   };
 
   cargoRoot = "spotify-core";
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
     sourceRoot = "${finalAttrs.src.name}/spotify-core";
+    # hash = lib.fakeHash;
     hash = "sha256-zmipkJpoyxmMnrwIbSp4t6N1iUQlpk7oCiBBrQKpgMU=";
   };
 
